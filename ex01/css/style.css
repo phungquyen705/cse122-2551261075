@@ -1,40 +1,79 @@
+:root {
+    --blue: #0033CC;
+    --red: #D40000;
+    --pink: #FFD9E6;
+    --cream: #FFFDE7;
+    --border: #9E9E9E;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     display: flex;
     justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 15px;
+    background: #F5F5F5;
+    font-family: Arial, sans-serif;
 }
 
-.khung-tho {
-    width: 640px;
-    background: #FFFDE7;
-    border: 1px solid #9E9E9E;
+.poem-container {
+    width: 100%;
+    max-width: 690px;
     padding: 24px;
+    background: var(--cream);
+    border: 1px solid var(--border);
     text-align: center;
 }
 
 h1 {
-    color: #D40000;
-    background: #FFD9E6;
-    font-size: 26px;
-    padding: 6px 0;
     margin: 0 0 20px;
-    text-align: center;
+    padding: 8px 0;
+    color: var(--red);
+    background: var(--pink);
+    font-size: 26px;
 }
 
-.kho-xanh {
-    color: #0033CC;
+.blue-stanza {
+    color: var(--blue);
     font-style: italic;
     line-height: 1.7;
 }
 
-.kho-do {
-    color: #D40000;
+.red-stanza {
+    color: var(--red);
     font-style: italic;
     line-height: 1.7;
 }
 
 hr {
     width: 55%;
-    border: none;
-    border-top: 1px solid #0033CC;
     margin: 20px auto;
+    border: none;
+    border-top: 1px solid var(--blue);
 }
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .poem-container {
+        padding: 16px 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .blue-stanza,
+    .red-stanza {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}
+
