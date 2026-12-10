@@ -9,6 +9,7 @@ Xây dựng trang web giới thiệu hành trình du lịch Trung Hoa cho Công 
 - Responsive Design: Hỗ trợ hiển thị trên các kích thước màn hình khác nhau.
 
 ## 3. Folder Structure
+```text
 ex02/
 ├── README.md
 ├── index.html
@@ -16,6 +17,7 @@ ex02/
 │   └── style.css
 └── images/
     └── greatwall.jpg
+```
 
 ## 4. Features and Interface
 - Hiển thị tiêu đề giới thiệu hành trình Trung Hoa.
