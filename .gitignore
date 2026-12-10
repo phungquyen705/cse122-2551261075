@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Visual Studio Code
+.vscode/
+
+# JetBrains IDE
+.idea/
+
+# Node.js
+node_modules/
