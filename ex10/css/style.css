@@ -1,0 +1,154 @@
+:root {
+    --primary-color: #0F766E;
+    --background-color: #EEF2F7;
+    --surface-color: #FFFFFF;
+    --text-color: #374151;
+    --border-color: #D1D5DB;
+    --secondary-color: #E2E8F0;
+    --shadow-color: rgba(0, 0, 0, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background-color: var(--background-color);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.contact-form {
+    width: 660px;
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: var(--surface-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px var(--shadow-color);
+}
+
+.contact-form header {
+    background-color: var(--primary-color);
+    color: var(--surface-color);
+    padding: 20px 26px;
+}
+
+.contact-form header h1 {
+    font-size: 22px;
+    margin: 0 0 6px;
+}
+
+.contact-form header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.contact-form form {
+    padding: 24px 26px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-bottom: 7px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: var(--surface-color);
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 20px;
+}
+
+.checkbox-group input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-color);
+}
+
+.checkbox-group label {
+    color: var(--text-color);
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.button-group button {
+    border: none;
+    border-radius: 6px;
+    padding: 11px 22px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.button-group button[type="submit"] {
+    background-color: var(--primary-color);
+    color: var(--surface-color);
+}
+
+.button-group button[type="reset"] {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.button-group button:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-form form {
+        padding: 18px;
+    }
+}
