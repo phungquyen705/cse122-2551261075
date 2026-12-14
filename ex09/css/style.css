@@ -1,23 +1,32 @@
 :root {
+    color-scheme: light;
+
     --primary-color: #1565C0;
     --dark-blue: #0D3F7A;
     --light-blue: #E3F0FF;
-    --border-color: #E3EBF5;
+    --border-color: #DCE6F1;
     --text-color: #333333;
     --background-color: #EEF3F9;
     --white: #FFFFFF;
+    --shadow-color: rgba(0, 0, 0, 0.12);
 }
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    background-color: var(--background-color);
+}
+
 body {
     margin: 0;
     padding: 30px;
     background-color: var(--background-color);
+    color: var(--text-color);
     font-family: Arial, sans-serif;
     font-size: 16px;
+    line-height: 1.5;
 }
 
 .cv-container {
@@ -29,7 +38,7 @@ body {
     background-color: var(--white);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 10px 25px var(--shadow-color);
 }
 
 .left-column {
@@ -63,32 +72,56 @@ body {
 
 .left-column h1 {
     margin: 10px 0 5px;
+    color: var(--white);
     font-size: 20px;
 }
 
 .job-title {
     margin: 0;
+    color: var(--white);
     font-size: 14px;
 }
 
 .contact-info {
     text-align: left;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.8;
 }
 
 .contact-info p {
     margin: 10px 0;
+    color: var(--white);
     overflow-wrap: anywhere;
 }
 
+.contact-info a {
+    color: var(--white);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+.contact-info a:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+}
+
 .right-column {
+    min-width: 0;
     padding: 25px 28px;
     background-color: var(--white);
+    color: var(--text-color);
 }
 
 .content-section {
     margin-bottom: 22px;
+}
+
+.content-section:last-child {
+    margin-bottom: 0;
 }
 
 .content-section h2 {
@@ -105,16 +138,6 @@ body {
     line-height: 1.7;
 }
 
-.links-list a {
-    color: var(--primary-color);
-    text-decoration: underline;
-}
-
-.links-list span {
-    margin: 0 4px;
-    color: var(--text-color);
-}
-
 .skills-list {
     display: flex;
     flex-wrap: wrap;
@@ -127,6 +150,17 @@ body {
     background-color: var(--light-blue);
     color: var(--dark-blue);
     font-size: 14px;
+}
+
+.links-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.links-list span {
+    color: var(--primary-color);
 }
 
 @media (max-width: 650px) {
@@ -144,5 +178,24 @@ body {
 
     .right-column {
         padding: 22px;
+    }
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 8px;
+    }
+
+    .left-column,
+    .right-column {
+        padding: 18px;
+    }
+
+    .left-column h1 {
+        font-size: 18px;
+    }
+
+    .content-section h2 {
+        font-size: 17px;
     }
 }
