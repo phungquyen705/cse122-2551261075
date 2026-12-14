@@ -22,8 +22,11 @@ ex09/
 ├── index.html
 ├── README.md
 │
-└── css/
-    └── style.css
+├── css/
+│   └── style.css
+│
+└── images/
+    └── cv-preview.png
 ```
 
 ## 4. Features and Interface
@@ -46,3 +49,7 @@ ex09/
 4. Mở tệp `index.html`.
 5. Nhấn chuột phải và chọn **Open with Live Server**.
 6. Trình duyệt sẽ mở trang CV cá nhân để xem kết quả.
+
+## 6. Interface Screenshot
+
+![CV Online Interface](images/cv-preview.png)
