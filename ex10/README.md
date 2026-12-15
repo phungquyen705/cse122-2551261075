@@ -20,11 +20,12 @@ Giao diện được thiết kế đơn giản, rõ ràng và dễ sử dụng.
 
 ```text
 ex10/
-│   index.html
-│   README.md
-│
-└───css/
-        style.css
+├── css/
+│   └── style.css
+├── images/
+│   └── contact-form-preview.png
+├── index.html
+└── README.md
 ```
 
 ## 4. Features and Interface
@@ -44,3 +45,7 @@ ex10/
 3. Nhấn chuột phải vào file `index.html`.
 4. Chọn **Open with Live Server**.
 5. Trang liên hệ sẽ được mở trên trình duyệt.
+
+## 6. Interface Screenshot
+
+![Contact Form Interface](images/contact-form-preview.png)
