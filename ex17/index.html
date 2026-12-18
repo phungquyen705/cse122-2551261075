@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biểu mẫu đăng ký tài khoản với chức năng kiểm tra dữ liệu bằng JavaScript.">
+    <title>Bài 17 - Form Validation</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="page-container">
+        <form class="registration-form" id="registrationForm" novalidate>
+            <div class="form-heading">
+                <h1>Đăng ký tài khoản</h1>
+                <p>Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="fullName">Họ và tên</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Nhập họ và tên"
+                    autocomplete="name"
+                    aria-describedby="fullNameMessage"
+                    required
+                >
+                <div class="validation-message" id="fullNameMessage" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                    type="text"
+                    id="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    autocomplete="email"
+                    aria-describedby="emailMessage"
+                    required
+                >
+                <div class="validation-message" id="emailMessage" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Nhập mật khẩu"
+                    autocomplete="new-password"
+                    aria-describedby="passwordMessage"
+                    required
+                >
+                <div class="validation-message" id="passwordMessage" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Xác nhận mật khẩu</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Nhập lại mật khẩu"
+                    autocomplete="new-password"
+                    aria-describedby="confirmPasswordMessage"
+                    required
+                >
+                <div class="validation-message" id="confirmPasswordMessage" aria-live="polite"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Đăng ký
+            </button>
+
+            <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
