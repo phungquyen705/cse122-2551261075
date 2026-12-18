@@ -52,4 +52,4 @@ ex26/
 
 ## 6. Interface Screenshot
 
-Ảnh chụp giao diện sẽ được bổ sung sau khi hoàn tất kiểm tra và xác nhận giao diện trên trình duyệt.
+![Ex26 Registration Form](images/ex26-screenshot.png)
