@@ -1,0 +1,138 @@
+:root {
+    color-scheme: light;
+
+    --page-background: #F3F4F6;
+    --card-background: #FFFFFF;
+    --text-color: #212529;
+    --border-color: #DEE2E6;
+    --table-min-width: 650px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--page-background);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--card-background);
+}
+
+.card-body {
+    padding: 1.75rem;
+}
+
+.card-body header h4 {
+    font-size: 16px;
+}
+
+.badge-lg {
+    padding: 0.55rem 0.85rem;
+    border-radius: 50rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    min-width: var(--table-min-width);
+    margin-bottom: 1.5rem;
+    vertical-align: middle;
+}
+
+.table th,
+.table td {
+    padding: 0.5rem 0.65rem;
+    white-space: nowrap;
+}
+
+.table thead th {
+    font-weight: 600;
+}
+
+.table tbody td {
+    color: #343A40;
+}
+
+.table .badge {
+    padding: 0.35em 0.65em;
+    border-radius: 50rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.pagination {
+    margin-top: 1rem;
+}
+
+.pagination .page-link {
+    color: #0D6EFD;
+    cursor: pointer;
+}
+
+.pagination .page-item.active .page-link {
+    color: #FFFFFF;
+}
+
+.pagination .page-item.disabled .page-link {
+    cursor: not-allowed;
+}
+
+.pagination .page-link:focus-visible {
+    position: relative;
+    z-index: 2;
+    outline: 3px solid rgba(13, 110, 253, 0.3);
+    outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+    .container {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .card-body header {
+        gap: 12px;
+    }
+
+    .card-body header h4 {
+        font-size: 15px;
+    }
+
+    .badge-lg {
+        font-size: 0.7rem;
+        padding: 0.45rem 0.65rem;
+    }
+
+    .pagination .page-link {
+        padding: 0.35rem 0.55rem;
+        font-size: 0.875rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
