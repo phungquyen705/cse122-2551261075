@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Ứng dụng quản lý danh sách việc cần làm bằng JavaScript.">
+    <title>Danh sách việc cần làm</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <article class="todo-app">
+        <header>
+            <h1>Danh sách việc cần làm</h1>
+            <p>Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.</p>
+        </header>
+
+        <form class="todo-form" id="todo-form">
+            <input
+                type="text"
+                id="todo-input"
+                placeholder="Nhập công việc cần làm..."
+                autocomplete="off"
+                aria-label="Tên công việc cần làm"
+                required
+            >
+            <button type="submit">Thêm</button>
+        </form>
+
+        <main>
+            <ul id="todo-list" aria-label="Danh sách công việc">
+                <li class="done">
+                    <input type="checkbox" class="todo-checkbox" checked>
+                    <span class="todo-name">Đọc chương HTML5 cơ bản</span>
+                    <button type="button" class="delete-button">Xoá</button>
+                </li>
+
+                <li>
+                    <input type="checkbox" class="todo-checkbox">
+                    <span class="todo-name">Làm bài tập CSS Grid</span>
+                    <button type="button" class="delete-button">Xoá</button>
+                </li>
+
+                <li>
+                    <input type="checkbox" class="todo-checkbox">
+                    <span class="todo-name">Quay video OBS nộp bài</span>
+                    <button type="button" class="delete-button">Xoá</button>
+                </li>
+            </ul>
+        </main>
+
+        <footer class="todo-footer">
+            <p id="todo-stats">Còn 2 việc chưa hoàn thành</p>
+        </footer>
+    </article>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
