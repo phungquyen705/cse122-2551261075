@@ -1,0 +1,158 @@
+:root {
+    color-scheme: light;
+
+    --nen: #ffffff;
+    --chu: #0f172a;
+    --the: #f1f5f9;
+    --vien: #e2e8f0;
+    --nhan: #2563eb;
+    --nut: #ffffff;
+    --bong: rgba(0, 0, 0, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 20px;
+    background: var(--nen);
+    color: var(--chu);
+    font-family: Arial, "Segoe UI", Roboto, sans-serif;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body.toi {
+    color-scheme: dark;
+
+    --nen: #0f172a;
+    --chu: #e2e8f0;
+    --the: #1e293b;
+    --vien: #334155;
+    --nhan: #60a5fa;
+}
+
+.container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 12px;
+    background: var(--nen);
+    transition: background-color 0.4s ease;
+}
+
+.thanh-dau {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.thanh-dau h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.cong-gat {
+    position: relative;
+    flex-shrink: 0;
+    width: 64px;
+    height: 32px;
+    padding: 4px;
+    border: none;
+    border-radius: 999px;
+    background: var(--vien);
+    cursor: pointer;
+    transition: background-color 0.4s ease;
+}
+
+.nut-truot {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--nut);
+    box-shadow: 0 1px 3px var(--bong);
+    transition: transform 0.4s ease;
+}
+
+body.toi .cong-gat {
+    background: var(--nhan);
+}
+
+body.toi .nut-truot {
+    transform: translateX(32px);
+}
+
+.cong-gat:focus-visible {
+    outline: 3px solid var(--nhan);
+    outline-offset: 3px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-card {
+    padding: 14px 16px;
+    border: 1px solid var(--vien);
+    border-radius: 8px;
+    background: var(--the);
+    transition:
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        color 0.4s ease;
+}
+
+.info-card h2 {
+    margin: 0 0 8px;
+    color: var(--nhan);
+    font-size: 12px;
+}
+
+.info-card p {
+    margin: 0;
+    color: var(--chu);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.status-text {
+    margin: 12px 0 0;
+    color: var(--chu);
+    font-size: 10px;
+    transition: color 0.4s ease;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        padding: 8px;
+    }
+
+    .thanh-dau h1 {
+        font-size: 15px;
+    }
+
+    .info-card {
+        padding: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
