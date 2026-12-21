@@ -368,23 +368,23 @@ main .row.g-5 .card-body {
     main header h3 {
         font-size: 19px;
     }
-
-    main .row.g-5 {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media (max-width: 480px) {
-    .list-group-item {
-        align-items: flex-start;
-        font-size: 12px;
+    .chapter-list .list-group-item {
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
-    .badge {
-        font-size: 10px;
+    .chapter-list .badge {
+        font-size: 12px;
     }
 
     .card-body {
         padding: 14px;
+    }
+
+    main .row\.g-5 {
+        grid-template-columns: 1fr;
     }
 }
