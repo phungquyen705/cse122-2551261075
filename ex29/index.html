@@ -28,7 +28,13 @@
                 </header>
 
                 <div class="table-responsive">
-                    <table class="table table-striped table-hover align-middle">
+                    <table
+                        class="table table-striped table-hover align-middle"
+                        aria-label="Bảng kết quả học tập của sinh viên"
+                    >
+                        <caption class="visually-hidden">
+                            Danh sách sinh viên và kết quả học tập học kỳ 2 năm 2026.
+                        </caption>
                         <thead data-bs-theme="dark">
                             <tr>
                                 <th scope="col">#</th>
@@ -42,7 +48,7 @@
 
                         <tbody>
                             <tr>
-                                <td>1</td>
+                                <th scope="row">1</th>
                                 <td>2251172001</td>
                                 <td>Nguyễn Văn An</td>
                                 <td>64KTPM1</td>
@@ -53,7 +59,7 @@
                             </tr>
 
                             <tr>
-                                <td>2</td>
+                                <th scope="row">2</th>
                                 <td>2251172002</td>
                                 <td>Trần Thị Bình</td>
                                 <td>64KTPM1</td>
@@ -64,7 +70,7 @@
                             </tr>
 
                             <tr>
-                                <td>3</td>
+                                <th scope="row">3</th>
                                 <td>2251172003</td>
                                 <td>Lê Hoàng Cường</td>
                                 <td>64KTPM2</td>
@@ -75,7 +81,7 @@
                             </tr>
 
                             <tr>
-                                <td>4</td>
+                                <th scope="row">4</th>
                                 <td>2251172004</td>
                                 <td>Phạm Minh Dũng</td>
                                 <td>64KTPM2</td>
@@ -86,7 +92,7 @@
                             </tr>
 
                             <tr>
-                                <td>5</td>
+                                <th scope="row">5</th>
                                 <td>2251172005</td>
                                 <td>Hoàng Thu Hà</td>
                                 <td>64CNTT1</td>
@@ -150,7 +156,7 @@
     <script type="module">
         const pagination = document.querySelector(".pagination");
         const pageItems = pagination.querySelectorAll(
-            '.page-item a[data-page]'
+            ".page-item a[data-page]"
         );
 
         let currentPage = 1;
@@ -171,26 +177,39 @@
                 }
             });
 
-            const previousItem = pagination.querySelector(
+            const previousLink = pagination.querySelector(
                 '[data-page="previous"]'
-            ).closest(".page-item");
+            );
 
-            const nextItem = pagination.querySelector(
+            const nextLink = pagination.querySelector(
                 '[data-page="next"]'
-            ).closest(".page-item");
-
-            previousItem.classList.toggle("disabled", currentPage === 1);
-            nextItem.classList.toggle("disabled", currentPage === 3);
-
-            previousItem.querySelector("a").setAttribute(
-                "aria-disabled",
-                String(currentPage === 1)
             );
 
-            nextItem.querySelector("a").setAttribute(
-                "aria-disabled",
-                String(currentPage === 3)
+            const previousDisabled = currentPage === 1;
+            const nextDisabled = currentPage === 3;
+
+            previousLink.closest(".page-item").classList.toggle(
+                "disabled",
+                previousDisabled
             );
+
+            nextLink.closest(".page-item").classList.toggle(
+                "disabled",
+                nextDisabled
+            );
+
+            previousLink.setAttribute(
+                "aria-disabled",
+                String(previousDisabled)
+            );
+
+            nextLink.setAttribute(
+                "aria-disabled",
+                String(nextDisabled)
+            );
+
+            previousLink.tabIndex = previousDisabled ? -1 : 0;
+            nextLink.tabIndex = nextDisabled ? -1 : 0;
         }
 
         pagination.addEventListener("click", (event) => {
@@ -216,6 +235,8 @@
                 updatePagination(Number(page));
             }
         });
+
+        updatePagination(1);
     </script>
 
 </body>
