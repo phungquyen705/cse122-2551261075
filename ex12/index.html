@@ -3,46 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Ứng dụng in lịch theo ngày, tháng và năm được nhập.">
     <title>Ứng dụng In lịch</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
 
-    <div class="khung-bai">
+    <main class="calendar-container">
 
-        <div class="to-lich" id="ket-qua">
+        <section class="calendar-card" id="calendar-result"
+                 aria-live="polite" aria-atomic="true">
 
-            <div class="nam" id="nam">2026</div>
+            <div class="year" id="year">2026</div>
 
-            <div class="thang" id="thang">Tháng 12</div>
+            <div class="month" id="month">Tháng 12</div>
 
-            <div class="ngay" id="ngay">24</div>
+            <div class="day" id="day">24</div>
 
-            <div class="thu" id="thu">Thứ Năm</div>
+            <div class="weekday" id="weekday">Thứ Năm</div>
 
-        </div>
+        </section>
 
-        <p class="chao" id="loi-chao">
+        <p class="greeting" id="greeting" aria-live="polite">
             Chào buổi sáng!
         </p>
 
-        <form id="form-lich">
+        <form id="calendar-form">
 
-            <div class="nhom-nhap">
-                <label for="input-ngay">Ngày</label>
-                <input type="number" id="input-ngay"
+            <div class="input-group">
+                <label for="input-day">Ngày</label>
+                <input type="number" id="input-day"
                        min="1" max="31" value="24" required>
             </div>
 
-            <div class="nhom-nhap">
-                <label for="input-thang">Tháng</label>
-                <input type="number" id="input-thang"
+            <div class="input-group">
+                <label for="input-month">Tháng</label>
+                <input type="number" id="input-month"
                        min="1" max="12" value="12" required>
             </div>
 
-            <div class="nhom-nhap">
-                <label for="input-nam">Năm</label>
-                <input type="number" id="input-nam"
+            <div class="input-group">
+                <label for="input-year">Năm</label>
+                <input type="number" id="input-year"
                        min="1" value="2026" required>
             </div>
 
@@ -50,8 +54,7 @@
 
         </form>
 
-    </div>
+    </main>
 
-    <script src="js/script.js"></script>
 </body>
 </html>
