@@ -1,83 +1,84 @@
-const form = document.getElementById("form-lich");
+const calendarForm = document.getElementById("calendar-form");
 
-const inputNgay = document.getElementById("input-ngay");
-const inputThang = document.getElementById("input-thang");
-const inputNam = document.getElementById("input-nam");
+const inputDay = document.getElementById("input-day");
+const inputMonth = document.getElementById("input-month");
+const inputYear = document.getElementById("input-year");
 
-const hienThiNgay = document.getElementById("ngay");
-const hienThiThang = document.getElementById("thang");
-const hienThiNam = document.getElementById("nam");
-const hienThiThu = document.getElementById("thu");
+const displayDay = document.getElementById("day");
+const displayMonth = document.getElementById("month");
+const displayYear = document.getElementById("year");
+const displayWeekday = document.getElementById("weekday");
 
-const loiChao = document.getElementById("loi-chao");
+const greeting = document.getElementById("greeting");
 
-function capNhatLoiChao() {
-    const gio = new Date().getHours();
+function updateGreeting() {
+    const hour = new Date().getHours();
 
-    if (gio < 12) {
-        loiChao.textContent = "Chào buổi sáng!";
-    } else if (gio <= 17) {
-        loiChao.textContent = "Chào buổi chiều!";
+    if (hour < 12) {
+        greeting.textContent = "Chào buổi sáng!";
+    } else if (hour < 18) {
+        greeting.textContent = "Chào buổi chiều!";
     } else {
-        loiChao.textContent = "Chào buổi tối!";
+        greeting.textContent = "Chào buổi tối!";
     }
 }
 
-function capNhatLich(ngay, thang, nam) {
+function updateCalendar(day, month, year) {
+    const selectedDate = new Date(0);
+    selectedDate.setHours(12, 0, 0, 0);
+    selectedDate.setFullYear(year, month - 1, day);
 
-    const ngayThangNam = new Date(0);
-    ngayThangNam.setFullYear(nam, thang - 1, ngay);
-    ngayThangNam.setHours(12, 0, 0, 0);
+    const isValidDate =
+        selectedDate.getFullYear() === year &&
+        selectedDate.getMonth() === month - 1 &&
+        selectedDate.getDate() === day;
 
-    if (
-        ngayThangNam.getFullYear() !== nam ||
-        ngayThangNam.getMonth() !== thang - 1 ||
-        ngayThangNam.getDate() !== ngay
-    ) {
+    if (!isValidDate) {
         alert("Ngày, tháng, năm không hợp lệ!");
         return false;
     }
 
-    let thu = new Intl.DateTimeFormat("vi-VN", {
+    let weekday = new Intl.DateTimeFormat("vi-VN", {
         weekday: "long"
-    }).format(ngayThangNam);
+    }).format(selectedDate);
 
-    thu = thu.charAt(0).toUpperCase() + thu.slice(1);
+    weekday = weekday.charAt(0).toUpperCase() + weekday.slice(1);
 
-    hienThiNam.textContent = nam;
-    hienThiThang.textContent = "Tháng " + thang;
-    hienThiNgay.textContent = ngay;
-    hienThiThu.textContent = thu;
+    displayYear.textContent = year;
+    displayMonth.textContent = "Tháng " + month;
+    displayDay.textContent = day;
+    displayWeekday.textContent = weekday;
 
     return true;
 }
 
-form.addEventListener("submit", function(event) {
-
+calendarForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const ngay = Number(inputNgay.value);
-    const thang = Number(inputThang.value);
-    const nam = Number(inputNam.value);
+    const day = Number(inputDay.value);
+    const month = Number(inputMonth.value);
+    const year = Number(inputYear.value);
 
     if (
-        inputNgay.value === "" ||
-        inputThang.value === "" ||
-        inputNam.value === "" ||
-        !Number.isInteger(ngay) ||
-        !Number.isInteger(thang) ||
-        !Number.isInteger(nam) ||
-        ngay < 1 ||
-        thang < 1 || thang > 12 ||
-        nam < 1
+        inputDay.value === "" ||
+        inputMonth.value === "" ||
+        inputYear.value === "" ||
+        !Number.isInteger(day) ||
+        !Number.isInteger(month) ||
+        !Number.isInteger(year) ||
+        day < 1 ||
+        day > 31 ||
+        month < 1 ||
+        month > 12 ||
+        year < 1
     ) {
         alert("Vui lòng nhập ngày, tháng, năm hợp lệ!");
         return;
     }
 
-    capNhatLich(ngay, thang, nam);
+    updateCalendar(day, month, year);
 });
 
-capNhatLoiChao();
+updateGreeting();
 
-capNhatLich(24, 12, 2026);
+updateCalendar(24, 12, 2026);
