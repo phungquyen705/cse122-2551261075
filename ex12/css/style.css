@@ -1,3 +1,23 @@
+:root {
+    color-scheme: light;
+
+    --color-primary: #1565C0;
+    --color-danger: #C62828;
+    --color-button: #607D8B;
+    --color-button-hover: #455A64;
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+    --color-border: #CCCCCC;
+    --color-background: rgba(255, 255, 255, 0.94);
+    --color-shadow: rgba(0, 0, 0, 0.15);
+
+    --font-family: Arial, "Segoe UI", Roboto, sans-serif;
+
+    --radius-small: 6px;
+    --radius-medium: 8px;
+    --radius-large: 10px;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -6,7 +26,7 @@ body {
     margin: 0;
     min-height: 100vh;
     padding: 30px 15px;
-    font-family: Arial, sans-serif;
+    font-family: var(--font-family);
     background-image: url("../images/Nen.gif");
     background-repeat: repeat;
     display: flex;
@@ -14,60 +34,60 @@ body {
     align-items: center;
 }
 
-.khung-bai {
+.calendar-container {
     width: 420px;
     max-width: 100%;
     padding: 28px;
-    background-color: rgba(255, 255, 255, 0.94);
-    border-radius: 10px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    background-color: var(--color-background);
+    border-radius: var(--radius-large);
+    box-shadow: 0 8px 25px var(--color-shadow);
 }
 
-.to-lich {
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    background-color: #FFFFFF;
+.calendar-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background-color: var(--color-white);
     padding: 22px 15px;
     text-align: center;
 }
 
-.nam {
-    color: #C62828;
+.year {
+    color: var(--color-danger);
     font-size: 14px;
     font-weight: bold;
 }
 
-.thang {
-    color: #1565C0;
+.month {
+    color: var(--color-primary);
     font-size: 18px;
     font-weight: bold;
     margin-top: 2px;
 }
 
-.ngay {
-    color: #C62828;
+.day {
+    color: var(--color-danger);
     font-size: 52px;
     font-weight: bold;
     margin: 12px 0 0;
 }
 
-.thu {
-    color: #1565C0;
+.weekday {
+    color: var(--color-primary);
     font-size: 18px;
     font-weight: bold;
 }
 
-.chao {
-    color: #C62828;
+.greeting {
+    color: var(--color-danger);
     font-size: 17px;
     font-style: italic;
     text-align: center;
     margin: 16px 0;
 }
 
-#form-lich {
-    border: 2px solid #1565C0;
-    border-radius: 8px;
+#calendar-form {
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-medium);
     padding: 20px 15px;
     display: flex;
     gap: 10px;
@@ -75,57 +95,74 @@ body {
     justify-content: center;
 }
 
-.nhom-nhap {
+.input-group {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 5px;
 }
 
-.nhom-nhap label {
+.input-group label {
     font-size: 16px;
-    color: #000000;
+    color: var(--color-black);
 }
 
-.nhom-nhap input {
+.input-group input {
     width: 72px;
     padding: 7px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
     text-align: center;
     font-size: 16px;
 }
 
-#form-lich button {
+#calendar-form button {
     width: 68px;
     min-height: 58px;
     margin-left: 15px;
     border: none;
-    border-radius: 6px;
-    background-color: #607D8B;
-    color: #FFFFFF;
+    border-radius: var(--radius-small);
+    background-color: var(--color-button);
+    color: var(--color-white);
     font-size: 15px;
     cursor: pointer;
 }
 
-#form-lich button:hover {
-    background-color: #455A64;
+#calendar-form button:hover {
+    background-color: var(--color-button-hover);
+}
+
+#calendar-form button:focus-visible,
+.input-group input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
 @media (max-width: 550px) {
-    .khung-bai {
+    .calendar-container {
         padding: 15px;
     }
 
-    #form-lich {
+    #calendar-form {
         flex-wrap: wrap;
     }
 
-    .nhom-nhap input {
+    .input-group input {
         width: 75px;
     }
 
-    #form-lich button {
+    #calendar-form button {
         margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
