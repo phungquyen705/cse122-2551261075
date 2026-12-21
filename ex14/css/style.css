@@ -1,0 +1,102 @@
+:root {
+    color-scheme: light;
+
+    --color-primary: #2E7D32;
+    --color-heading: #FFEB3B;
+    --color-text: #333333;
+    --color-introduction: #1b5e20;
+    --color-background: #ffffff;
+    --color-border: #e0e6df;
+
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, "Segoe UI", Roboto, sans-serif;
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header {
+    background: var(--color-primary);
+    padding: 18px;
+    text-align: center;
+}
+
+header h1 {
+    color: var(--color-heading);
+    font-size: 24px;
+    margin: 0;
+}
+
+.introduction {
+    color: var(--color-introduction);
+    font-style: italic;
+    text-align: center;
+    padding: 14px 24px;
+    margin: 0;
+    border-bottom: 1px solid var(--color-border);
+    line-height: 1.6;
+}
+
+.wonder-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 20px 24px;
+}
+
+.card {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 3px solid var(--color-primary);
+}
+
+.card-content {
+    padding: 10px;
+}
+
+.card h2 {
+    color: var(--color-primary);
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.card p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .wonder-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .wonder-grid {
+        grid-template-columns: 1fr;
+    }
+}
