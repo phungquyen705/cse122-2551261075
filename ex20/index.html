@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Phòng thí nghiệm thử nghiệm 13 hiệu ứng ảnh bằng CSS3 Filter và SVG Filter.">
+    <title>Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="lab" aria-label="Phòng thí nghiệm hiệu ứng ảnh">
+
+            <div class="image-frame">
+                <img
+                    id="rose-image"
+                    src="images/hoahong.gif"
+                    alt="Hoa hồng"
+                    width="2500"
+                    height="2500"
+                >
+                <h1 class="art-title">Special For You</h1>
+            </div>
+
+            <div class="effect-buttons" role="group" aria-label="Chọn hiệu ứng ảnh">
+                <button class="effect-button active" type="button" data-effect="gray" aria-pressed="true">Gray</button>
+                <button class="effect-button" type="button" data-effect="xray" aria-pressed="false">Xray</button>
+                <button class="effect-button" type="button" data-effect="invert" aria-pressed="false">Invert</button>
+                <button class="effect-button" type="button" data-effect="fliph" aria-pressed="false">FlipH</button>
+                <button class="effect-button" type="button" data-effect="flipv" aria-pressed="false">FlipV</button>
+                <button class="effect-button" type="button" data-effect="glow" aria-pressed="false">Glow</button>
+                <button class="effect-button" type="button" data-effect="shadow" aria-pressed="false">Shadow</button>
+                <button class="effect-button" type="button" data-effect="bold-shadow" aria-pressed="false">Bold Shadow</button>
+                <button class="effect-button" type="button" data-effect="drop-shadow" aria-pressed="false">DropShadow</button>
+                <button class="effect-button" type="button" data-effect="blur" aria-pressed="false">Blur</button>
+                <button class="effect-button" type="button" data-effect="wave" aria-pressed="false">Wave</button>
+                <button class="effect-button" type="button" data-effect="mask" aria-pressed="false">Mask</button>
+                <button class="effect-button" type="button" data-effect="alpha" aria-pressed="false">Alpha</button>
+            </div>
+
+        </section>
+    </main>
+
+    <svg class="svg-filters" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <filter id="wave">
+            <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.015 0.04"
+                numOctaves="2"
+                seed="4"
+                result="noise"
+            />
+            <feDisplacementMap
+                in="SourceGraphic"
+                in2="noise"
+                scale="12"
+                xChannelSelector="R"
+                yChannelSelector="G"
+            />
+        </filter>
+
+        <filter id="mask">
+            <feColorMatrix
+                type="matrix"
+                values="
+                    1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    0.2126 0.7152 0.0722 0 0
+                "
+            />
+        </filter>
+    </svg>
+
+    <script type="module">
+        const image = document.querySelector("#rose-image");
+        const buttons = document.querySelectorAll(".effect-button");
+
+        const effects = {
+            gray: "grayscale(1)",
+            xray: "grayscale(1) invert(1)",
+            invert: "invert(1)",
+            glow: "brightness(1.2) saturate(1.4) drop-shadow(0 0 12px #ffd700)",
+            shadow: "drop-shadow(5px 5px 6px #777)",
+            "bold-shadow": "drop-shadow(7px 7px 3px #000)",
+            "drop-shadow": "drop-shadow(0 0 12px #e7b700)",
+            blur: "blur(3px)",
+            wave: "url(#wave)",
+            mask: "url(#mask)",
+            alpha: "opacity(0.45)"
+        };
+
+        function selectEffect(button) {
+            const effect = button.dataset.effect;
+
+            image.style.filter = effects[effect] || "none";
+
+            image.style.transform = {
+                fliph: "scaleX(-1)",
+                flipv: "scaleY(-1)"
+            }[effect] || "none";
+
+            buttons.forEach((item) => {
+                const selected = item === button;
+
+                item.classList.toggle("active", selected);
+                item.setAttribute("aria-pressed", String(selected));
+            });
+        }
+
+        buttons.forEach((button) => {
+            button.addEventListener("click", () => selectEffect(button));
+        });
+    </script>
+</body>
+</html>
