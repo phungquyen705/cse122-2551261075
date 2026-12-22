@@ -27,7 +27,11 @@ function validateEmail() {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailPattern.test(value)) {
-        showError(email, message, "Email không hợp lệ.");
+        showError(
+            email,
+            message,
+            "Email không hợp lệ (thiếu tên miền)."
+        );
         return false;
     }
 
