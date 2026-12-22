@@ -1,11 +1,13 @@
 :root {
     color-scheme: light;
-    --text-color: #222222;
-    --background-color: #ffffff;
-    --primary-color: #E65100;
-    --green-color: #2E7D32;
-    --box-background: #EAF5FF;
-    --font-family: Arial, "Segoe UI", Roboto, sans-serif;
+
+    --color-bg: #ffffff;
+    --color-text: #222222;
+    --color-primary: #E65100;
+    --color-green: #2E7D32;
+    --color-green-bg: #EAF5FF;
+    --radius: 8px;
+    --gap: 24px;
 }
 
 * {
@@ -15,10 +17,10 @@
 body {
     margin: 0;
     padding: 30px 16px;
-    color: var(--text-color);
-    background-color: var(--background-color);
-    font-family: var(--font-family);
+    font-family: Arial, "Segoe UI", Roboto, sans-serif;
     line-height: 1.7;
+    background: var(--color-bg);
+    color: var(--color-text);
 }
 
 .container {
@@ -33,14 +35,15 @@ body {
 
 .page-header h1 {
     margin: 0;
-    color: var(--primary-color);
+    color: var(--color-primary);
     font-size: 30px;
     font-weight: bold;
+    line-height: 1.2;
 }
 
-.page-header p {
-    margin: 1px 0 0;
-    color: var(--primary-color);
+.page-header h1 span {
+    display: block;
+    margin-top: 1px;
     font-size: 17px;
     font-weight: 600;
     line-height: 1.4;
@@ -49,7 +52,7 @@ body {
 .article-layout {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 24px;
+    gap: var(--gap);
     align-items: start;
 }
 
@@ -62,30 +65,34 @@ body {
 .article-content p:first-of-type::first-letter {
     float: left;
     margin-right: 5px;
-    color: var(--primary-color);
+    color: var(--color-primary);
     font-size: 3rem;
     font-weight: bold;
     line-height: 1;
+}
+
+.article-image {
+    margin: 0;
 }
 
 .article-image img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 8px;
+    border-radius: var(--radius);
 }
 
 .food-box {
     margin-top: 24px;
     padding: 12px 16px;
-    border: 2px solid var(--green-color);
+    border: 2px solid var(--color-green);
     border-radius: 6px;
-    background-color: var(--box-background);
+    background: var(--color-green-bg);
 }
 
 .food-box h2 {
     margin: 0 0 8px;
-    color: var(--green-color);
+    color: var(--color-green);
     font-size: 18px;
     font-style: italic;
 }
