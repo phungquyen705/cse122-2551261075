@@ -61,13 +61,21 @@ function validateConfirmPassword() {
     const value = confirmPassword.value;
     const message = document.getElementById("confirmPasswordMessage");
 
-    if (value === "") {
-        showError(confirmPassword, message, "Vui lòng xác nhận mật khẩu.");
+    if (value.length < 6) {
+        showError(
+            confirmPassword,
+            message,
+            "Mật khẩu xác nhận phải có ít nhất 6 ký tự."
+        );
         return false;
     }
 
     if (value !== password.value) {
-        showError(confirmPassword, message, "Mật khẩu xác nhận không khớp.");
+        showError(
+            confirmPassword,
+            message,
+            "Mật khẩu xác nhận không khớp."
+        );
         return false;
     }
 
