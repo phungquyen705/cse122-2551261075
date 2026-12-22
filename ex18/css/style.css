@@ -1,0 +1,117 @@
+:root {
+    color-scheme: light;
+    --text-color: #222222;
+    --background-color: #ffffff;
+    --primary-color: #E65100;
+    --green-color: #2E7D32;
+    --box-background: #EAF5FF;
+    --font-family: Arial, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 16px;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    font-family: var(--font-family);
+    line-height: 1.7;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.page-header p {
+    margin: 1px 0 0;
+    color: var(--primary-color);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.article-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.article-content p {
+    margin-top: 0;
+    margin-bottom: 16px;
+    text-align: justify;
+}
+
+.article-content p:first-of-type::first-letter {
+    float: left;
+    margin-right: 5px;
+    color: var(--primary-color);
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.article-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.food-box {
+    margin-top: 24px;
+    padding: 12px 16px;
+    border: 2px solid var(--green-color);
+    border-radius: 6px;
+    background-color: var(--box-background);
+}
+
+.food-box h2 {
+    margin: 0 0 8px;
+    color: var(--green-color);
+    font-size: 18px;
+    font-style: italic;
+}
+
+.food-list {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 40px;
+}
+
+.food-list li {
+    margin-bottom: 5px;
+    break-inside: avoid;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 20px 14px;
+    }
+
+    .article-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .food-list {
+        columns: 1;
+    }
+}
