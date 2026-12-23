@@ -1,0 +1,138 @@
+:root {
+    color-scheme: light;
+    font-family: Arial, "Segoe UI", sans-serif;
+    background-color: #ffffff;
+    color: #222222;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #ffffff;
+}
+
+.container {
+    width: min(100% - 32px, 900px);
+    margin: 32px auto;
+}
+
+.lab {
+    width: 100%;
+    padding: 20px;
+    border-radius: 12px;
+    background-color: #1c2226;
+}
+
+.image-frame {
+    display: flex;
+    width: min(100%, 360px);
+    min-height: 210px;
+    margin: 0 auto 18px;
+    padding: 12px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #171d22;
+}
+
+.image-frame img {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 150px;
+    object-fit: contain;
+    filter: grayscale(1);
+    transition: filter 0.45s ease, transform 0.45s ease;
+}
+
+.art-title {
+    margin: 8px 0 0;
+    background: linear-gradient(
+        90deg,
+        #a88420,
+        #fff0a6,
+        #c9a227,
+        #fff0a6,
+        #a88420
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: 23px;
+    font-style: italic;
+    font-weight: 500;
+    text-align: center;
+}
+
+.effect-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.effect-button {
+    min-height: 36px;
+    padding: 7px 13px;
+    border: 1px solid #354047;
+    border-radius: 8px;
+    background-color: #273138;
+    color: #f2f4f5;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.effect-button:hover {
+    background-color: #3b4851;
+}
+
+.effect-button.active {
+    border-color: #0d6efd;
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+.effect-button:focus-visible {
+    outline: 3px solid #ffcf40;
+    outline-offset: 3px;
+}
+
+.svg-filters {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 24px auto;
+    }
+
+    .lab {
+        padding: 14px;
+    }
+
+    .effect-button {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
