@@ -1,0 +1,110 @@
+:root {
+    color-scheme: light;
+
+    --bg-page: #f0f1f5;
+    --bg-card: #ffffff;
+    --bg-clock: #000000;
+    --color-greeting: #c8262f;
+    --color-text: #1a1a1a;
+
+    --digit-size: 40px;
+    --colon-size: 20px;
+    --greeting-size: 3.5rem;
+    --border-radius: 20px;
+    --spacing: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing);
+    background: var(--bg-page);
+    color: var(--color-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.clock-page {
+    width: min(100%, 760px);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.clock-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 40px var(--spacing);
+    background: var(--bg-clock);
+    border-radius: var(--border-radius);
+}
+
+.clock-display img {
+    display: block;
+    width: var(--digit-size);
+    height: auto;
+}
+
+.clock-display .colon {
+    width: var(--colon-size);
+}
+
+.greeting-panel {
+    margin: 40px auto 16px;
+    padding: 24px;
+    max-width: 85%;
+    text-align: center;
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+}
+
+#greeting {
+    font-family: Arial, "Segoe UI", Roboto, sans-serif;
+    font-size: var(--greeting-size);
+    font-weight: bold;
+    color: var(--color-greeting);
+    line-height: 1.5;
+    letter-spacing: normal;
+    word-spacing: normal;
+    font-kerning: normal;
+    white-space: normal;
+}
+
+@media (max-width: 600px) {
+    :root {
+        --digit-size: 28px;
+        --colon-size: 14px;
+        --greeting-size: 2.2rem;
+    }
+
+    .clock-display {
+        gap: 6px;
+        padding: 24px 8px;
+    }
+}
+
+@media (max-width: 380px) {
+    :root {
+        --digit-size: 22px;
+        --colon-size: 10px;
+        --greeting-size: 1.7rem;
+    }
+}
