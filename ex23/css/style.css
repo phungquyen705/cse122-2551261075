@@ -1,28 +1,36 @@
 :root {
     color-scheme: light;
-    --background: #f4f6f9;
-    --surface: #ffffff;
-    --text: #1f2937;
-    --muted: #6b7280;
+
+    --color-bg: #f5f7fb;
+    --color-surface: #ffffff;
+    --color-text: #1e293b;
+    --color-text-muted: #64748b;
+    --color-caption: #ffffff;
+    --color-overlay-start: rgba(0, 0, 0, 0);
+    --color-overlay-end: rgba(0, 0, 0, 0.75);
+    --color-shadow: rgba(15, 23, 42, 0.15);
+
     --radius: 12px;
-    --shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    --gap: 16px;
+    --img-height: 180px;
+    --transition: 0.4s ease;
 }
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    padding: 40px 20px;
     font-family: Arial, "Segoe UI", sans-serif;
-    color: var(--text);
-    background: var(--background);
+    background: var(--color-bg);
+    color: var(--color-text);
+    padding: 24px;
 }
 
 .gallery-page {
-    width: 100%;
-    max-width: 1100px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
@@ -31,100 +39,124 @@ body {
 }
 
 .gallery-header {
-    margin-bottom: 30px;
     text-align: center;
+    margin-bottom: 24px;
 }
 
 .gallery-header h1 {
-    margin: 0 0 12px;
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 1.75rem;
+    margin-bottom: 6px;
 }
 
 .gallery-header p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 1rem;
+    color: var(--color-text-muted);
     line-height: 1.6;
 }
 
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    gap: var(--gap);
 }
 
 .gallery-item {
     position: relative;
-    height: 180px;
-    margin: 0;
+    height: var(--img-height);
     overflow: hidden;
     border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--shadow);
+    background: var(--color-surface);
+    box-shadow: 0 4px 14px var(--color-shadow);
     isolation: isolate;
 }
 
 .gallery-item img {
-    display: block;
     width: 100%;
-    height: 100%;
+    height: 180px;
     object-fit: cover;
+    display: block;
+    transform: scale(1.02);
     transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img,
+.gallery-item:focus-visible img {
+    transform: scale(1.12);
 }
 
 .gallery-overlay {
     position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    padding: 35px 16px 14px;
-    color: #ffffff;
-    font-size: 1rem;
-    font-weight: 600;
+    inset: auto 0 0 0;
+    padding: 10px 14px;
+    color: var(--color-caption);
     background: linear-gradient(
         to top,
-        rgba(0, 0, 0, 0.8),
-        rgba(0, 0, 0, 0)
+        var(--color-overlay-end),
+        var(--color-overlay-start)
     );
     pointer-events: none;
 }
 
-.gallery-item:hover img {
-    transform: scale(1.12);
+.gallery-overlay strong {
+    display: block;
+    font-size: 0.95rem;
 }
 
-.gallery-item:focus-within img {
-    transform: scale(1.12);
+.gallery-overlay span {
+    display: block;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    transition: max-height var(--transition), opacity var(--transition);
 }
 
-@media (max-width: 768px) {
+.gallery-item:hover .gallery-overlay span,
+.gallery-item:focus-visible .gallery-overlay span {
+    max-height: 3em;
+    opacity: 1;
+}
+
+.gallery-item:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 4px;
+}
+
+@media (hover: none) {
+    .gallery-overlay span {
+        max-height: 3em;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 900px) {
     .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .gallery-header h1 {
-        font-size: 1.7rem;
-    }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
     body {
-        padding: 28px 16px;
+        padding: 16px;
     }
 
     .gallery-grid {
         grid-template-columns: 1fr;
-        gap: 18px;
     }
 
     .gallery-header h1 {
-        font-size: 1.5rem;
+        font-size: 1.4rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .gallery-item img {
+    .gallery-item:hover img,
+    .gallery-item:focus-visible img {
+        transform: none;
+    }
+
+    .gallery-item img,
+    .gallery-overlay span {
         transition: none;
     }
 }
