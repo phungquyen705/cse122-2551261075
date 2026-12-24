@@ -13,6 +13,9 @@ Dự án xây dựng giao diện bảng giá dịch vụ với ba gói Starter, 
 - CSS Transitions
 - CSS Transform
 - Responsive Web Design
+- CSS Custom Properties (Variables)
+- CSS Media Queries
+- CSS Reduced Motion
 
 ## 3. Folder Structure
 
