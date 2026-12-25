@@ -9,30 +9,26 @@ const secondUnits = document.getElementById("second-units");
 
 const greeting = document.getElementById("greeting");
 
-function displayDigit(element, digit) {
+function displayDigit(element, digit, position) {
     element.src = `images/0${digit}.gif`;
-    element.alt = `Số ${digit}`;
+    element.alt = `${position}: ${digit}`;
 }
 
-function displayPair(tensElement, unitsElement, number) {
-    displayDigit(tensElement, Math.floor(number / 10));
-    displayDigit(unitsElement, number % 10);
+function displayPair(tensElement, unitsElement, number, position) {
+    displayDigit(tensElement, Math.floor(number / 10), `${position} hàng chục`);
+    displayDigit(unitsElement, number % 10, `${position} hàng đơn vị`);
 }
 
 function getGreeting(hour) {
-    if (hour >= 5 && hour < 11) {
-        return "Chào buổi sáng";
+    if (hour >= 5 && hour < 12) {
+        return "Chào buổi sáng!";
     }
 
-    if (hour >= 11 && hour < 13) {
-        return "Chào buổi trưa";
+    if (hour >= 12 && hour < 18) {
+        return "Chào buổi chiều!";
     }
 
-    if (hour >= 13 && hour < 18) {
-        return "Chào buổi chiều";
-    }
-
-    return "Chào buổi tối";
+    return "Chào buổi tối!";
 }
 
 function updateClock() {
@@ -42,9 +38,9 @@ function updateClock() {
     const minutes = now.getMinutes();
     const seconds = now.getSeconds();
 
-    displayPair(hourTens, hourUnits, hours);
-    displayPair(minuteTens, minuteUnits, minutes);
-    displayPair(secondTens, secondUnits, seconds);
+    displayPair(hourTens, hourUnits, hours, "Giờ");
+    displayPair(minuteTens, minuteUnits, minutes, "Phút");
+    displayPair(secondTens, secondUnits, seconds, "Giây");
 
     greeting.textContent = getGreeting(hours);
 }
