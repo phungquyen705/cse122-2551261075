@@ -3,7 +3,6 @@
 
     --bg-page: #f1f5f9;
     --text-primary: #0f172a;
-    --text-secondary: #475569;
 
     --calc-body: #111827;
     --screen-bg: #022c22;
@@ -17,7 +16,7 @@
 
     --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     --radius: 16px;
-    --gap: 10px;
+    --gap: 9px;
 }
 
 * {
@@ -63,7 +62,7 @@ body {
     padding: 12px 16px;
     background: var(--screen-bg);
     color: var(--screen-text);
-    font-family: monospace;
+    font-family: "Courier New", monospace;
     text-align: right;
     border-radius: 10px;
 }
