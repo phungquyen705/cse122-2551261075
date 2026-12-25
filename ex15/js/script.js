@@ -11,7 +11,11 @@ function calculateExpression(input) {
     const openBrackets = (input.match(/\(/g) || []).length;
     const closeBrackets = (input.match(/\)/g) || []).length;
 
-    input += ")".repeat(Math.max(0, openBrackets - closeBrackets));
+    if (closeBrackets > openBrackets) {
+        throw new Error("Invalid brackets");
+    }
+
+    input += ")".repeat(openBrackets - closeBrackets);
 
     const tokens = input.match(/\d+\.?\d*|\.\d+|[+−×÷%()]/g);
 
@@ -89,9 +93,9 @@ function calculateExpression(input) {
             return value;
         }
 
-        const number = parseFloat(token);
+        const number = Number(token);
 
-        if (isNaN(number)) {
+        if (!Number.isFinite(number)) {
             throw new Error("Invalid number");
         }
 
@@ -122,33 +126,50 @@ function updateDisplay() {
     try {
         resultEl.textContent = calculateExpression(expression);
     } catch {
+        resultEl.textContent = "…";
     }
 }
 
 function appendValue(value) {
-    const lastChar = expression.slice(-1);
-    const isOperator = OPERATORS.includes(value);
-
     if (justCalculated) {
-        if (!isOperator && value !== "%") {
+        if (!OPERATORS.includes(value) && value !== "%") {
             expression = "";
         }
 
         justCalculated = false;
     }
 
-    if (isOperator && OPERATORS.includes(lastChar)) {
-        expression = expression.slice(0, -1) + value;
-    } else if (isOperator && expression === "") {
-        if (value === "−") expression = value;
+    const lastChar = expression.slice(-1);
+    const isOperator = OPERATORS.includes(value);
+
+    if (isOperator) {
+        if (expression === "") {
+            if (value === "−") {
+                expression = value;
+            }
+        } else if (OPERATORS.includes(lastChar)) {
+            expression = expression.slice(0, -1) + value;
+        } else if (lastChar !== "(") {
+            expression += value;
+        } else if (value === "−") {
+            expression += value;
+        }
     } else if (value === ".") {
         const currentNumber = expression.match(/[\d.]*$/)[0];
 
         if (!currentNumber.includes(".")) {
             expression += currentNumber === "" ? "0." : ".";
         }
-    } else {
+    } else if (/^\d$/.test(value)) {
+        if (lastChar === ")" || lastChar === "%") {
+            expression += "×";
+        }
+
         expression += value;
+    } else if (value === "%") {
+        if (/[\d)]$/.test(lastChar)) {
+            expression += value;
+        }
     }
 
     updateDisplay();
@@ -158,13 +179,21 @@ function appendBracket() {
     const openBrackets = (expression.match(/\(/g) || []).length;
     const closeBrackets = (expression.match(/\)/g) || []).length;
     const lastChar = expression.slice(-1);
-    const endsWithValue = /[\d)%]/.test(lastChar);
 
     justCalculated = false;
 
-    expression += openBrackets > closeBrackets && endsWithValue
-        ? ")"
-        : "(";
+    if (
+        openBrackets > closeBrackets &&
+        /[\d)%]/.test(lastChar)
+    ) {
+        expression += ")";
+    } else {
+        if (/[\d)%]/.test(lastChar)) {
+            expression += "×";
+        }
+
+        expression += "(";
+    }
 
     updateDisplay();
 }
@@ -218,6 +247,7 @@ keypad.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
     const key = event.key;
+
     const operatorMap = {
         "*": "×",
         "/": "÷",
@@ -229,8 +259,16 @@ document.addEventListener("keydown", (event) => {
     } else if (operatorMap[key]) {
         event.preventDefault();
         appendValue(operatorMap[key]);
-    } else if (key === "(" || key === ")") {
+    } else if (key === "(") {
         appendValue(key);
+    } else if (key === ")") {
+        const openBrackets = (expression.match(/\(/g) || []).length;
+        const closeBrackets = (expression.match(/\)/g) || []).length;
+
+        if (openBrackets > closeBrackets && /[\d)%]$/.test(expression)) {
+            expression += ")";
+            updateDisplay();
+        }
     } else if (key === "Enter" || key === "=") {
         event.preventDefault();
         showResult();
